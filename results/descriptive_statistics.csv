@@ -1,0 +1,87 @@
+population,variable,response,count,population_n,valid_n,percent_of_valid
+All consenting,year,1,7,67,67,10.4478
+All consenting,year,2,13,67,67,19.403
+All consenting,year,3,37,67,67,55.2239
+All consenting,year,4,10,67,67,14.9254
+All consenting,year,Missing / not applicable,0,67,67,
+All consenting,experience,<6 months,25,67,67,37.3134
+All consenting,experience,6–12 months,13,67,67,19.403
+All consenting,experience,1–2 years,8,67,67,11.9403
+All consenting,experience,>2 years,21,67,67,31.3433
+All consenting,experience,Missing / not applicable,0,67,67,
+All consenting,skill,Beginner,27,67,66,40.9091
+All consenting,skill,Intermediate,32,67,66,48.4848
+All consenting,skill,Advanced,7,67,66,10.6061
+All consenting,skill,Missing / not applicable,1,67,66,
+All consenting,frequency,Never,5,67,67,7.4627
+All consenting,frequency,Rarely,9,67,67,13.4328
+All consenting,frequency,Sometimes,11,67,67,16.4179
+All consenting,frequency,Often,34,67,67,50.7463
+All consenting,frequency,Daily,8,67,67,11.9403
+All consenting,frequency,Missing / not applicable,0,67,67,
+All consenting,method,No AI,11,67,67,16.4179
+All consenting,method,AI Hints,29,67,67,43.2836
+All consenting,method,AI Solutions,7,67,67,10.4478
+All consenting,method,Mixed,20,67,67,29.8507
+All consenting,method,Missing / not applicable,0,67,67,
+All consenting,speed,Slower,2,67,65,3.0769
+All consenting,speed,No change,4,67,65,6.1538
+All consenting,speed,Slightly faster,16,67,65,24.6154
+All consenting,speed,Much faster,43,67,65,66.1538
+All consenting,speed,Missing / not applicable,2,67,65,
+All consenting,understanding,Never,8,67,67,11.9403
+All consenting,understanding,Rarely,5,67,67,7.4627
+All consenting,understanding,Sometimes,19,67,67,28.3582
+All consenting,understanding,Often,25,67,67,37.3134
+All consenting,understanding,Always,10,67,67,14.9254
+All consenting,understanding,Missing / not applicable,0,67,67,
+All consenting,independent,Cannot complete,3,67,67,4.4776
+All consenting,independent,Many errors,4,67,67,5.9701
+All consenting,independent,Partially,15,67,67,22.3881
+All consenting,independent,Minor errors,26,67,67,38.806
+All consenting,independent,Fully correct,19,67,67,28.3582
+All consenting,independent,Missing / not applicable,0,67,67,
+All consenting,confidence,1,7,67,67,10.4478
+All consenting,confidence,2,10,67,67,14.9254
+All consenting,confidence,3,20,67,67,29.8507
+All consenting,confidence,4,13,67,67,19.403
+All consenting,confidence,5,17,67,67,25.3731
+All consenting,confidence,Missing / not applicable,0,67,67,
+All consenting,understanding_effect,Worsens,7,67,64,10.9375
+All consenting,understanding_effect,No change,16,67,64,25.0
+All consenting,understanding_effect,Improves,31,67,64,48.4375
+All consenting,understanding_effect,Unsure,10,67,64,15.625
+All consenting,understanding_effect,Missing / not applicable,3,67,64,
+All consenting,difficulty,Never,7,67,67,10.4478
+All consenting,difficulty,Rarely,20,67,67,29.8507
+All consenting,difficulty,Sometimes,24,67,67,35.8209
+All consenting,difficulty,Often,11,67,67,16.4179
+All consenting,difficulty,Always,5,67,67,7.4627
+All consenting,difficulty,Missing / not applicable,0,67,67,
+All consenting,preferred,No AI,14,67,67,20.8955
+All consenting,preferred,AI Hints,36,67,67,53.7313
+All consenting,preferred,AI Solutions,5,67,67,7.4627
+All consenting,preferred,Mixed,12,67,67,17.9104
+All consenting,preferred,Missing / not applicable,0,67,67,
+AI users,speed,Slower,2,62,61,3.2787
+AI users,speed,No change,4,62,61,6.5574
+AI users,speed,Slightly faster,15,62,61,24.5902
+AI users,speed,Much faster,40,62,61,65.5738
+AI users,speed,Missing / not applicable,1,62,61,
+AI users,understanding,Never,6,62,62,9.6774
+AI users,understanding,Rarely,5,62,62,8.0645
+AI users,understanding,Sometimes,17,62,62,27.4194
+AI users,understanding,Often,24,62,62,38.7097
+AI users,understanding,Always,10,62,62,16.129
+AI users,understanding,Missing / not applicable,0,62,62,
+AI users,independent,Cannot complete,2,62,62,3.2258
+AI users,independent,Many errors,4,62,62,6.4516
+AI users,independent,Partially,14,62,62,22.5806
+AI users,independent,Minor errors,26,62,62,41.9355
+AI users,independent,Fully correct,16,62,62,25.8065
+AI users,independent,Missing / not applicable,0,62,62,
+AI users,understanding_effect,Worsens,7,62,61,11.4754
+AI users,understanding_effect,No change,16,62,61,26.2295
+AI users,understanding_effect,Improves,29,62,61,47.541
+AI users,understanding_effect,Unsure,9,62,61,14.7541
+AI users,understanding_effect,Missing / not applicable,1,62,61,

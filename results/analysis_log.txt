@@ -1,0 +1,7 @@
+Received: 68; excluded without consent: 1; consenting: 67; AI users: 62
+Exploratory, two-sided tests; Holm across four tests; ordinal self-reports, not objective performance.
+RQ1 | Frequency vs speed | n=61 | effect=0.3406 | p=0.007224 | Holm p=0.028897
+RQ2a | Frequency vs understanding | n=62 | effect=0.1775 | p=0.167471 | Holm p=0.502414
+RQ2b | Frequency vs independent | n=62 | effect=-0.0402 | p=0.756436 | Holm p=1.000000
+RQ3 | Hints vs solutions: independent accuracy | n=28 vs 7 | effect=-0.1480 | p=0.525624 | Holm p=1.000000
+RQ3 U=83.5; positive rank-biserial favors hints. No causal interpretation.

@@ -1,0 +1,5 @@
+question,comparison,method,n_or_n_hints,n_solutions,effect,p_raw,p_holm,significant_at_0.05
+RQ1,Frequency vs speed,Spearman rho,61,,0.34064336737487133,0.00722424113065852,0.02889696452263408,True
+RQ2a,Frequency vs understanding,Spearman rho,62,,0.17752451497740976,0.1674714492682156,0.5024143478046468,False
+RQ2b,Frequency vs independent,Spearman rho,62,,-0.040192876392290855,0.7564364579914497,1.0,False
+RQ3,Hints vs solutions: independent accuracy,Mann–Whitney U / rank-biserial,28,7,-0.14795918367346939,0.5256243444940294,1.0,False

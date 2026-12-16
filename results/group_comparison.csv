@@ -1,0 +1,5 @@
+method,all_respondents,ai_users_with_valid_independent,median_independent_1_to_5,fully_correct_n,fully_correct_percent
+No AI,11,7,4,3,42.8571
+AI Hints,29,28,4.0,3,10.7143
+AI Solutions,7,7,4,3,42.8571
+Mixed,20,20,4.0,7,35.0

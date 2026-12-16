@@ -1,12 +1,11 @@
-
 {
-  "data_path": "data/sample/sample_results.csv",
-  "data_type": "synthetic",
-  "groups": [
-    "no_ai",
-    "ai_hints",
-    "ai_solutions"
-  ],
-  "task_timeout_minutes": 45,
-  "random_seed": 42
+  "project": {
+    "name": "The Impact of Generative AI Assistance on Programming Learning Effectiveness Among Undergraduate Students",
+    "research_type": "cross-sectional observational survey",
+    "data_type": "real survey aggregates"
+  },
+  "input_file": "data/survey_aggregates.json",
+  "output_dir": "results",
+  "figure_dir": "figures",
+  "alpha": 0.05
 }

@@ -35,3 +35,12 @@ dist/
 # Local temporary files
 *.tmp
 *.bak
+
+# Keep participant-level data local
+*.xlsx
+/private/
+/data/raw/
+/data/processed/
+*.pem
+*.key
+.env.*
