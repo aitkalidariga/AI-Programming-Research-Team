@@ -1,4 +1,4 @@
-# The Impact of Generative AI Assistance on Programming Learning Effectiveness Among Undergraduate Students
+# Generative AI Assistance and Self-Reported Programming Learning Among Undergraduates
 
 **Authors:** Yerkindik Ailen, Aitkali Dariga — Narxoz University, Research Methods.
 
