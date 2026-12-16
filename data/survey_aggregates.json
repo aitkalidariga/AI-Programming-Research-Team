@@ -1,0 +1,523 @@
+{
+  "data_type": "real survey aggregates",
+  "received": 68,
+  "excluded_no_consent": 1,
+  "consenting": 67,
+  "language_counts": {
+    "Kazakh": 37,
+    "Russian": 30
+  },
+  "ai_users": 62,
+  "labels": {
+    "year": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "experience": [
+      "<6 months",
+      "6–12 months",
+      "1–2 years",
+      ">2 years"
+    ],
+    "skill": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "frequency": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Daily"
+    ],
+    "method": [
+      "No AI",
+      "AI Hints",
+      "AI Solutions",
+      "Mixed"
+    ],
+    "speed": [
+      "Slower",
+      "No change",
+      "Slightly faster",
+      "Much faster"
+    ],
+    "understanding": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Always"
+    ],
+    "independent": [
+      "Cannot complete",
+      "Many errors",
+      "Partially",
+      "Minor errors",
+      "Fully correct"
+    ],
+    "confidence": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "understanding_effect": [
+      "Worsens",
+      "No change",
+      "Improves",
+      "Unsure"
+    ],
+    "difficulty": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Always"
+    ],
+    "preferred": [
+      "No AI",
+      "AI Hints",
+      "AI Solutions",
+      "Mixed"
+    ]
+  },
+  "all_counts": {
+    "year": {
+      "1": 7,
+      "2": 13,
+      "3": 37,
+      "4": 10
+    },
+    "experience": {
+      "1": 25,
+      "2": 13,
+      "3": 8,
+      "4": 21
+    },
+    "skill": {
+      "1": 27,
+      "2": 32,
+      "3": 7,
+      "missing": 1
+    },
+    "frequency": {
+      "1": 5,
+      "2": 9,
+      "3": 11,
+      "4": 34,
+      "5": 8
+    },
+    "method": {
+      "1": 11,
+      "2": 29,
+      "3": 7,
+      "4": 20
+    },
+    "speed": {
+      "1": 2,
+      "2": 4,
+      "3": 16,
+      "4": 43,
+      "missing": 2
+    },
+    "understanding": {
+      "1": 8,
+      "2": 5,
+      "3": 19,
+      "4": 25,
+      "5": 10
+    },
+    "independent": {
+      "1": 3,
+      "2": 4,
+      "3": 15,
+      "4": 26,
+      "5": 19
+    },
+    "confidence": {
+      "1": 7,
+      "2": 10,
+      "3": 20,
+      "4": 13,
+      "5": 17
+    },
+    "understanding_effect": {
+      "1": 7,
+      "2": 16,
+      "3": 31,
+      "4": 10,
+      "missing": 3
+    },
+    "difficulty": {
+      "1": 7,
+      "2": 20,
+      "3": 24,
+      "4": 11,
+      "5": 5
+    },
+    "preferred": {
+      "1": 14,
+      "2": 36,
+      "3": 5,
+      "4": 12
+    }
+  },
+  "ai_user_counts": {
+    "speed": {
+      "1": 2,
+      "2": 4,
+      "3": 15,
+      "4": 40,
+      "missing": 1
+    },
+    "understanding": {
+      "1": 6,
+      "2": 5,
+      "3": 17,
+      "4": 24,
+      "5": 10
+    },
+    "independent": {
+      "1": 2,
+      "2": 4,
+      "3": 14,
+      "4": 26,
+      "5": 16
+    },
+    "understanding_effect": {
+      "1": 7,
+      "2": 16,
+      "3": 29,
+      "4": 9,
+      "missing": 1
+    }
+  },
+  "tools_counts": {
+    "ChatGPT": 49,
+    "Claude": 35,
+    "DeepSeek": 10,
+    "Gemini": 32,
+    "GitHub Copilot": 9,
+    "Other": 8
+  },
+  "pairs": {
+    "speed": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        4,
+        3
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        5
+      ],
+      [
+        3,
+        4,
+        4
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        27
+      ],
+      [
+        5,
+        3,
+        2
+      ],
+      [
+        5,
+        4,
+        6
+      ]
+    ],
+    "understanding": [
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        3
+      ],
+      [
+        3,
+        5,
+        2
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        4,
+        3,
+        8
+      ],
+      [
+        4,
+        4,
+        16
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        5,
+        1,
+        2
+      ],
+      [
+        5,
+        3,
+        1
+      ],
+      [
+        5,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        1
+      ]
+    ],
+    "independent": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        2,
+        5,
+        3
+      ],
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        4,
+        3
+      ],
+      [
+        3,
+        5,
+        4
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        8
+      ],
+      [
+        4,
+        4,
+        17
+      ],
+      [
+        4,
+        5,
+        8
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        2,
+        1
+      ],
+      [
+        5,
+        3,
+        1
+      ],
+      [
+        5,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        1
+      ]
+    ]
+  },
+  "method_independent": [
+    [
+      1,
+      3,
+      2
+    ],
+    [
+      1,
+      4,
+      2
+    ],
+    [
+      1,
+      5,
+      3
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      7
+    ],
+    [
+      2,
+      4,
+      17
+    ],
+    [
+      2,
+      5,
+      3
+    ],
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      2
+    ],
+    [
+      3,
+      5,
+      3
+    ],
+    [
+      4,
+      2,
+      3
+    ],
+    [
+      4,
+      3,
+      5
+    ],
+    [
+      4,
+      4,
+      5
+    ],
+    [
+      4,
+      5,
+      7
+    ]
+  ]
+}
