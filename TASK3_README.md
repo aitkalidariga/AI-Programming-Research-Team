@@ -1,55 +1,36 @@
-# TASK 3 — Research Results, Data Analysis, and Scientific Visualization
+# Task 3 — Real Survey Analysis
+Yerkindik Ailen and Aitkali Dariga | Research Methods
 
-> **IMPORTANT: SYNTHETIC DATA ONLY.** Task 3 is currently a verified technical demonstration. It does not report real student observations, measured learning improvements, hypothesis-test results, or causal findings. Add this section to the existing Task 2 README; do not delete the Task 2 content.
+## Data quality and sample
+68 submissions; 1 non-consenting response excluded; 67 included (37 Kazakh, 30 Russian). 62 respondents reported using AI at least rarely. For Q8, one of those 62 selected a non-applicable option, leaving 61 valid answers. All 62 AI users have Q9 and Q10 answers. No missing or non-applicable responses are replaced by zero. No raw personal information is released.
 
-**Research topic:** The Impact of Generative AI Assistance on Programming Learning Effectiveness Among Undergraduate Students  
-**Original authors:** Yerkindik Ailen and Aitkali Dariga  
-**Baseline:** No AI. Other practice groups: AI Hints and AI Solutions.
+## Descriptive results
+Among all 67 consenting respondents, 42 (62.7%) use AI often or daily; 29 (43.3%) mainly use hints, 20 (29.9%) mixed approaches, 11 (16.4%) mainly work without AI and 7 (10.4%) mainly use ready-made code. 36/67 (53.7%) identify hints and explanations as the most effective learning approach. Among AI users, 55/61 (90.2%) report faster completion; 34/62 (54.8%) understand AI-generated code often or always; 16/62 (25.8%) report that they can solve a similar task fully and correctly independently. These denominators differ by eligibility and valid response. Q12: 29/61 (47.5%) report improved understanding, including uncertain responses in the valid denominator.
 
-## Results & Discussion (Synthetic Demonstration)
+## Exploratory analysis
+| RQ | Method | n | Effect | Raw p | Holm p |
+|---|---|---:|---:|---:|---:|
+| RQ1 frequency vs perceived speed | Spearman | 61 | 0.341 | 0.0072 | 0.0289 |
+| RQ2a frequency vs understanding | Spearman | 62 | 0.178 | 0.1675 | 0.5024 |
+| RQ2b frequency vs independent accuracy | Spearman | 62 | -0.040 | 0.7564 | 1.0000 |
+| RQ3 hints vs solutions | Mann–Whitney U | 28 / 7 | -0.148 | 0.5256 | 1.0000 |
 
-The demonstration extends Task 2 with explicit warm-up and evaluation records, statistics for practice performance and independent programming task performance, and plot exports. The source data are fabricated and not the nine-row Task 2 sample dataset.
+For RQ3, U = 83.5; effect is rank-biserial correlation (positive favors hints). Both groups have a median self-reported accuracy of 4/5. Tests are two-sided and Holm-adjusted across all four. The revised hypotheses and tests are exploratory because they were developed after responses were collected.
 
-| Group | Analyzed evaluation records | Independent task score, mean ± SD (%) | Mean completion time (min) | Execution error rate (%) |
-|---|---:|---:|---:|---:|
-| No AI (baseline) | 18 | 64.75 ± 6.59 | 36.37 | 0.00 |
-| AI Hints | 18 | 79.16 ± 6.66 | 25.57 | 0.00 |
-| AI Solutions | 17 | 62.13 ± 5.40 | 20.57 | 5.56 |
+## Interpretation
+RQ1 shows a positive association with perceived task speed at adjusted alpha = 0.05. RQ2 and RQ3 do not provide statistically significant evidence of the proposed associations/difference; they do not prove absence of an effect. Hints are a popular learning preference but the data do not demonstrate that hints improve independent performance. The small solutions group and potential confounding limit inference. No objective task scores, time measurements or long-term retention were collected.
 
-*Numbers above are illustrative; authoritative exact figures can be regenerated with `python -m src.process_data` and are saved in `data/processed/metrics_summary.csv`. In this example six warm-up runs are excluded; 54 evaluation runs remain, with 53 valid successful runs used in the group performance summary. We do not interpret synthetic differences as study findings.*
+## Reproducibility
+Run `python src/benchmark.py` after installing pinned requirements. The aggregate input contains sufficient pairwise counts to reproduce the four tests and figures, subject to permission to release aggregate data. The original survey export remains private. See README and Data Dictionary. Generated CSV files and vector figures are the authoritative numerical output.
 
-### Scientific Figures
+## Scientific visualization and notebook
 
-![Completion time and task difficulty with 95% confidence intervals](reports/figures/fig1_latency_vs_load.png)
+![Perceived speed](figures/perceived_speed.png)
 
-![Independent task score distribution with mean 95% confidence intervals](reports/figures/fig2_distribution_boxplot.png)
+![Independent accuracy by AI approach](figures/hints_vs_solutions.png)
 
-Vector versions: [Figure 1 PDF](reports/figures/fig1_latency_vs_load.pdf) · [Figure 2 PDF](reports/figures/fig2_distribution_boxplot.pdf).
+Vector exports: [speed](figures/perceived_speed.pdf), [group comparison](figures/hints_vs_solutions.pdf).
 
-### Domain Model
+[Notebook](notebooks/01_data_analysis.ipynb) · [Domain model](docs/domain_model.md) · [Protocol](tests/docs/analysis_protocol.md).
 
-[C4 component model with collection points and definitions](docs/domain_model.md).
-
-### Reproduction
-
-Install dependencies (`pip install -r requirements-task3.txt`), then from the repo root:
-
-```bash
-python -m src.process_data --input data/raw/test_run.jsonl --output data/processed/metrics_summary.csv
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_analysis.ipynb
-```
-
-Or open `notebooks/01_data_analysis.ipynb` in Jupyter and run **Kernel → Restart & Run All**. From the project root or `notebooks/` both work. The notebook calls processing and figure functions from `src/`; it has its output cells saved in the committed notebook. Random seeds are fixed for the bootstrap.
-
-### Statistical Definitions
-
-- Independent Task Score (%) = passed independent-task test cases ÷ total test cases × 100.
-- Completion Time (min): wall-clock task completion time from synthetic evaluation records.
-- Execution Error Rate (%) = failed evaluation runs ÷ total evaluation runs × 100.
-- Valid Results Rate (%) = valid evaluation records ÷ total evaluation records × 100.
-- p95 and p99: empirical percentiles per group.
-- 95% CI: fixed-seed percentile bootstrap (3000 resamples) of the group mean.
-
-### Research Limitations and Next Steps
-
-The generated sample is *not* a replacement for real Weeks 7–8 collection logs. To convert the demonstration into an actual study, collect real participant data with appropriate consent and privacy safeguards; use separate real-data validation, participant-level grouping, preregistered analysis and independent programming assessments. The demo processing script intentionally rejects any data type other than `synthetic` to prevent accidental representation as actual results.
+The previous synthetic demonstration is retained in `archive/task2_task3_synthetic/`; its results are not student observations.

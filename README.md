@@ -1,321 +1,72 @@
-
 # The Impact of Generative AI Assistance on Programming Learning Effectiveness Among Undergraduate Students
 
-**Authors:** Yerkindik Ailen and Aitkali Dariga  
-**Research Type:** Quantitative Experimental Study  
-**Course:** Research Methods, 2026  
-**Repository:** https://github.com/aitkalidariga/AI-Programming-Research-Team
+**Authors:** Yerkindik Ailen, Aitkali Dariga — Narxoz University, Research Methods.
 
-## 1. Project Overview
+## Study overview (Tasks 2–3)
+This quantitative cross-sectional survey investigates associations between AI use frequency, perceived task completion speed, understanding of AI-generated code and self-reported independent task accuracy. The bilingual Google Forms export contains 68 responses; one without consent was excluded, leaving 67 (37 Kazakh, 30 Russian). Five respondents reported never using AI, leaving 62 AI users for experience-related analyses. The groups are self-selected usual approaches, not randomized conditions: No AI (11), AI Hints (29), AI Solutions (7), Mixed (20). No AI describes the usual approach, not necessarily never using AI.
 
-This research examines how generative AI assistance affects programming learning among undergraduate students.
-
-The planned experiment compares three groups:
-
-- **Group A (No AI):** Students complete programming tasks without AI assistance.
-- **Group B (AI Hints):** Students use AI-generated hints and explanations.
-- **Group C (AI Solutions):** Students use direct AI-generated solutions.
-
-The study focuses on task performance, completion time, understanding of programming concepts, and independent problem-solving skills.
-
-## 2. Research Questions
-
-**RQ1:** How does access to generative AI during programming exercises affect students' task performance and completion time compared with learning without AI?
-
-**RQ2:** How does the use of generative AI during programming practice affect students' understanding and retention when AI assistance is later removed?
-
-**RQ3:** Which type of AI support, explanations and hints or direct solution generation, leads to better independent programming performance?
-
-## 3. Research Methodology
-
-**Research Approach:** Quantitative Research
-
-**Research Design:** Planned comparative experiment with three student groups.
-
-### Independent Variables
-
-- Access to generative AI
-- Type of AI assistance: No AI, AI Hints, AI Solutions
-
-### Dependent Variables
-
-- Programming task score (%)
-- Task completion time (minutes)
-- Concept test score (%)
-- Number of programming errors
-- Independent programming performance without AI
-
-### Controlled Variables
-
-- Programming language
-- Task difficulty
-- Time limits
-- Learning materials
-- Evaluation criteria
-
-Previous programming experience will also be considered during analysis.
-
-### Planned Experiment
-
-1. **Initial Assessment:** Evaluate students' programming knowledge before the experiment.
-2. **Programming Practice:** Students complete programming tasks under their assigned AI assistance conditions.
-3. **Independent Assessment:** Students complete new programming tasks without AI assistance.
-
-The participant count and statistical analysis methods will be determined before collecting real data.
-
-## 4. Research Hypotheses
-
-### RQ1: AI Assistance and Programming Performance
-
-**H0₁:** There is no statistically significant difference in programming task performance and completion time between students using AI assistance and students working without AI.
-
-**H1₁:** Access to generative AI assistance improves programming task performance and reduces completion time compared with working without AI.
-
-### RQ2: AI Assistance and Independent Learning
-
-**H0₂:** Generative AI assistance during practice does not significantly affect students' later independent programming performance.
-
-**H1₂:** Generative AI assistance during practice significantly affects students' later independent programming performance.
-
-### RQ3: Hints Versus Direct Solutions
-
-**H0₃:** There is no statistically significant difference in independent programming performance between students receiving AI-generated hints and students receiving direct AI-generated solutions.
-
-**H1₃:** Students receiving AI-generated hints and explanations achieve higher independent programming performance than students receiving direct AI-generated solutions.
-
-## 5. Evaluation Metrics
-
-| Metric | Description | Unit |
+## Research questions and hypotheses
+| RQ | Variables | Hypotheses |
 |---|---|---|
-| Task Score | Percentage of passed programming test cases | % |
-| Completion Time | Time required to complete a task | Minutes |
-| Concept Test Score | Percentage of correct answers | % |
-| Programming Errors | Number of recorded programming errors | Count |
-| Independent Task Score | Task score measured without AI assistance | % |
-| Valid Results Rate | Percentage of valid dataset records | % |
+| RQ1 | Q5 frequency and Q8 perceived speed | H0: no association; H1: positive association. |
+| RQ2 | Q5 frequency and Q9 understanding / Q10 independent accuracy | H0: no association; H1: an association with either outcome. |
+| RQ3 | Q7 hints versus ready-made code and Q10 independent accuracy | H0: no difference; H1: hints users report higher accuracy. |
 
-**Primary Research Metric:** Independent Programming Task Score (%).
+## Method and evaluation
+- Consent filter, bilingual harmonization and ordinal encoding; no missing/non-applicable value becomes a low score. One response is one participant; email is used only locally for duplicate validation.
+- Descriptive counts and valid-response percentages; independent accuracy is the primary outcome. Background variables (year, experience, self-rated skill) are descriptive, not experimental controls.
+- AI-experience analysis excludes respondents reporting never using AI. Pairwise valid responses are used; Q8 has one further non-applicable response. RQ3 compares hints to ready-made solutions using AI users with valid Q10 responses. No AI and mixed approaches are described, not experimental controls.
+- Three two-sided Spearman rank correlations (RQ1, RQ2a, RQ2b), one two-sided Mann–Whitney U test with tie-corrected asymptotic p-value and rank-biserial effect size (RQ3). Holm correction across four tests, alpha 0.05. The direction of the effect is reported separately from significance. The plan was revised after data collection and is exploratory.
+- The survey does not measure elapsed time, actual code correctness, causal effects or long-term retention. Small groups, self-selection, self-report and confounding limit inference.
 
-**Secondary Metrics:** Completion time, concept test score, and programming errors.
+## Run analysis (Python 3.11)
+From the repository root:
 
-**Guardrail Metric:** Valid Results Rate (%).
-
-**Baseline:** Students working without AI assistance.
-
-The current benchmark calculates task scores, completion times, concept scores, and programming errors. Independent task performance and valid results rate are planned for the full experiment.
-
-## 6. Repository Structure
-
-```text
-AI-Programming-Research-Team/
-├── .github/
-│   └── workflows/
-│       └── main.yml
-├── configs/
-│   ├── config.json
-│   └── config.yaml
-├── data/
-│   └── sample/
-│       └── sample_results.csv
-├── src/
-│   └── benchmark.py
-├── .gitignore
-├── Dockerfile
-├── LICENSE
-├── README.md
-└── requirements.txt
+```bash
+python -m pip install -r requirements.txt
+python src/benchmark.py
 ```
 
-The final Methodology Passport Card will be added to the `docs/` directory.
+The default input is `data/survey_aggregates.json`. Joint frequency counts for the exact variable pairs allow the statistical tests to be reproduced without reconstructing full individual records. Outputs: `results/*.csv`, `results/analysis_log.txt`, and vector PDF/PNG figures in `figures/`.
 
-## 7. System Requirements
-
-- Docker Desktop
-- Windows, Linux, or macOS
-- Internet connection for the initial Docker image build
-
-The Docker environment uses Python 3.11.
-
-## 8. Quickstart Guide
-
-Open a terminal in the downloaded repository folder.
-
-### Step 1: Build the Docker Image
-
+### Docker (optional)
 ```bash
 docker build -t ai-programming-research .
-```
-
-### Step 2: Run the Benchmark
-
-```bash
 docker run --rm ai-programming-research
 ```
+The console prints the results; mount `results` and `figures` directories to retain regenerated files outside the container, or use the Python method above.
 
-The benchmark reads the sample dataset and calculates average performance metrics for each group.
-
-Dependencies from `requirements.txt` are installed automatically during the Docker image build.
-
-## 9. Sample Benchmark Results
-
-A synthetic dataset containing nine student records was created to test the benchmark.
-
-Each group contains three sample records.
-
-| Group | Average Task Score | Average Completion Time | Average Concept Score |
-|---|---|---|---|
-| No AI | 70.00% | 35.67 min | 70.00% |
-| AI Hints | 86.67% | 25.67 min | 86.67% |
-| AI Solutions | 76.67% | 20.33 min | 66.67% |
-
-The benchmark also calculates average programming errors.
-
-In this synthetic example, the AI Hints group has the highest average task and concept scores. The AI Solutions group has the shortest completion time.
-
-**Important:** These results are based on synthetic data, not real students. They are used only to test the benchmark and cannot confirm the research hypotheses.
-
-## 10. Reproducibility and Testing
-
-The repository includes:
-
-- Python benchmark script
-- Synthetic CSV dataset
-- Configuration files
-- Dockerfile
-- GitHub Actions workflow
-
-The benchmark uses `configs/config.json` to locate its dataset. The `config.yaml` file contains additional planned settings.
-
-### Docker Testing
-
-The Docker image was successfully built and the benchmark was executed locally.
-
-The output confirmed:
-
-```text
-AI Programming Research Benchmark
-Data type: synthetic
-
-Group: ai_hints
-Number of students: 3
-Average task score: 86.67%
-
-Group: ai_solutions
-Number of students: 3
-Average task score: 76.67%
-
-Group: no_ai
-Number of students: 3
-Average task score: 70.00%
-
-Benchmark completed successfully.
-Note: Synthetic data, not real research results.
-```
-
-### GitHub Actions
-
-The repository includes a workflow named **Docker Benchmark Check**.
-
-It automatically builds the Docker image and runs the benchmark when changes are pushed to the repository.
-
-Successful workflow runs are shown with green check marks in the GitHub **Actions** tab.
-
-These checks verify that the benchmark can run successfully.
-
-## 11. Project Status
-
-**Task 2: Methodology and Reproducible Benchmark Pipeline**
-
-Completed:
-
-- Research questions and hypotheses
-- Research variables and evaluation metrics
-- Python benchmark script
-- Synthetic sample dataset
-- Docker environment
-- Successful local benchmark execution
-- GitHub Actions testing
-
-The next research stage will involve collecting real student data, measuring independent programming performance, and conducting statistical analysis.
-
-## 12. Citation and License
-
-Yerkindik, A., & Aitkali, D. (2026). *The Impact of Generative AI Assistance on Programming Learning Effectiveness Among Undergraduate Students*. Research Methods Course Project.
-
-**License:** MIT License. See `LICENSE`.
-
----
-
-# TASK 3 — Research Results, Data Analysis, and Scientific Visualization
-
-> **IMPORTANT: SYNTHETIC DATA ONLY.** Task 3 is currently a verified technical demonstration. It does not report real student observations, measured learning improvements, hypothesis-test results, or causal findings. Add this section to the existing Task 2 README; do not delete the Task 2 content.
-
-**Research topic:** The Impact of Generative AI Assistance on Programming Learning Effectiveness Among Undergraduate Students  
-**Original authors:** Yerkindik Ailen and Aitkali Dariga  
-**Baseline:** No AI. Other practice groups: AI Hints and AI Solutions.
-
-## Results & Discussion (Synthetic Demonstration)
-
-The demonstration extends Task 2 with explicit warm-up and evaluation records, statistics for practice performance and independent programming task performance, and plot exports. The source data are fabricated and not the nine-row Task 2 sample dataset.
-
-| Group | Analyzed evaluation records | Independent task score, mean ± SD (%) | Mean completion time (min) | Execution error rate (%) |
-|---|---:|---:|---:|---:|
-| No AI (baseline) | 18 | 64.75 ± 6.59 | 36.37 | 0.00 |
-| AI Hints | 18 | 79.16 ± 6.66 | 25.57 | 0.00 |
-| AI Solutions | 17 | 62.13 ± 5.40 | 20.57 | 5.56 |
-
-*Numbers above are illustrative; authoritative exact figures can be regenerated with `python -m src.process_data` and are saved in `data/processed/metrics_summary.csv`. In this example six warm-up runs are excluded; 54 evaluation runs remain, with 53 valid successful runs used in the group performance summary. We do not interpret synthetic differences as study findings.*
-
-### Scientific Figures
-
-![Completion time and task difficulty with 95% confidence intervals](reports/figures/fig1_latency_vs_load.png)
-
-![Independent task score distribution with mean 95% confidence intervals](reports/figures/fig2_distribution_boxplot.png)
-
-Vector versions: [Figure 1 PDF](reports/figures/fig1_latency_vs_load.pdf) · [Figure 2 PDF](reports/figures/fig2_distribution_boxplot.pdf).
-
-### Domain Model
-
-[C4 component model with collection points and definitions](docs/domain_model.md).
-
-### Reproduction
-
-Install dependencies (`pip install -r requirements-task3.txt`), then from the repo root:
-
+### Prepare aggregates from the original export (authorized local use only)
 ```bash
-python -m src.process_data --input data/raw/test_run.jsonl --output data/processed/metrics_summary.csv
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_analysis.ipynb
+python src/prepare_data.py "path/to/private-survey.xlsx"
+python src/benchmark.py
 ```
+Never commit the XLSX, emails, timestamps, individual-level records or verbatim free text. The preparation script produces only aggregate counts. Before making even these aggregates public, confirm consent/institutional rules permit their release; some cross-tab cells are small. If release is not permitted, keep the full aggregate artifact private and publish only permitted summaries and code; explain that exact public reproduction is restricted. Do not upload the private original export to GitHub.
 
-Or open `notebooks/01_data_analysis.ipynb` in Jupyter and run **Kernel → Restart & Run All**. From the project root or `notebooks/` both work. The notebook calls processing and figure functions from `src/`; it has its output cells saved in the committed notebook. Random seeds are fixed for the bootstrap.
+## Results
+| Test | Valid n | Effect | Holm p |
+|---|---:|---:|---:|
+| RQ1: frequency vs perceived speed | 61 | rho = 0.341 | 0.029 |
+| RQ2a: frequency vs understanding | 62 | rho = 0.178 | 0.502 |
+| RQ2b: frequency vs independent accuracy | 62 | rho = -0.040 | 1.000 |
+| RQ3: hints vs solutions | 28 / 7 | rank-biserial = -0.148 | 1.000 |
 
-### Statistical Definitions
+Only RQ1 meets the adjusted significance criterion; RQ2 and RQ3 do not. The results do not establish equivalence or causal effects. See the generated log and CSV files for unrounded values.
 
-- Independent Task Score (%) = passed independent-task test cases ÷ total test cases × 100.
-- Completion Time (min): wall-clock task completion time from synthetic evaluation records.
-- Execution Error Rate (%) = failed evaluation runs ÷ total evaluation runs × 100.
-- Valid Results Rate (%) = valid evaluation records ÷ total evaluation records × 100.
-- p95 and p99: empirical percentiles per group.
-- 95% CI: fixed-seed percentile bootstrap (3000 resamples) of the group mean.
+## Task 3 notebook and domain model
 
-### Research Limitations and Next Steps
+For interactive analysis, install `requirements-task3.txt` and open [01_data_analysis.ipynb](notebooks/01_data_analysis.ipynb). The notebook calls the same analysis script and shows the generated tables and figures. See the [domain model](docs/domain_model.md), [analysis protocol](tests/docs/analysis_protocol.md), and [Task 3 report](TASK3_README.md).
 
-The generated sample is *not* a replacement for real Weeks 7–8 collection logs. To convert the demonstration into an actual study, collect real participant data with appropriate consent and privacy safeguards; use separate real-data validation, participant-level grouping, preregistered analysis and independent programming assessments. The demo processing script intentionally rejects any data type other than `synthetic` to prevent accidental representation as actual results.
+## Repository structure
+- `docs/Methodology_Passport_Card_Ailen_Dariga_Task2.docx`: updated Task 2.
+- `docs/Task3_Analysis.md`: Task 3 analysis report.
+- `docs/Data_Dictionary.md`: coding rules and denominators.
+- `src/prepare_data.py`: private local export to aggregate data.
+- `src/benchmark.py`: one-command entry point; `src/process_data.py`: statistical analysis; `src/visualize.py`: figures.
+- `configs/config.yaml`: analysis settings.
+- `data/survey_aggregates.json`: real aggregate analysis input (review release permission before publication).
+- `results/`, `figures/`: generated artifacts.
+- `archive/task2_task3_synthetic/`: previous team Tasks 2–3 snapshot, not empirical results.
+- `.github/workflows/main.yml`, `Dockerfile`, `requirements.txt`: reproducibility setup.
 
-## Interpretation of Statistical Metrics
-
-The Task 3 analysis extends the original benchmark by introducing descriptive statistics and uncertainty estimation for the three experimental conditions: No AI, AI Hints, and AI Solutions.
-
-**Mean and Standard Deviation:** The mean summarizes average performance, while standard deviation describes variation between observations.
-
-**Median and Percentiles:** The median represents the central observation. The 95th and 99th percentiles help identify unusually high values, particularly for task completion time.
-
-**95% Confidence Intervals:** Bootstrap confidence intervals are estimated using 3,000 resamples and fixed random seeds to ensure reproducibility. They illustrate uncertainty in the estimated group means.
-
-**Guardrail Metrics:** Execution error rate and valid results rate are monitored to assess the reliability and quality of the evaluation data.
-
-### Interpretation and Limitations
-
-The current analysis uses synthetic records for demonstrating the research pipeline. The numerical differences between groups must not be interpreted as evidence of actual learning improvements.
-
-Future research will require real participant observations, independent programming assessments, and appropriate statistical hypothesis testing.
+Repository: https://github.com/aitkalidariga/AI-Programming-Research-Team. MIT license applies to code; it does not grant permission to publish participant data.
