@@ -33,4 +33,4 @@ Vector exports: [speed](figures/perceived_speed.pdf), [group comparison](figures
 
 [Notebook](notebooks/01_data_analysis.ipynb) · [Domain model](docs/domain_model.md) · [Protocol](tests/docs/analysis_protocol.md).
 
-The previous synthetic demonstration is retained in `archive/task2_task3_synthetic/`; its results are not student observations.
+The previous synthetic demonstration is available in the historical [v1.0.0-task3 release](https://github.com/aitkalidariga/AI-Programming-Research-Team/releases/tag/v1.0.0-task3); its results are not student observations.

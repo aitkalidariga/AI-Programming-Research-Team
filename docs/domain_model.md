@@ -26,4 +26,4 @@ flowchart TD
 | Statistical analysis | Reproduce four exploratory tests | Spearman rho, Mann–Whitney U, rank-biserial effect, Holm-adjusted p-values |
 | Notebook and exports | Present reproducible results | CSV tables and vector/raster figures |
 
-Q10 is ordinal self-reported accuracy (1–5), not objectively measured correctness. Q8 is perceived speed, not minutes. Groups are self-selected. No experimental baseline, warm-up, timed tasks or code tests were conducted in the survey. The original synthetic C4 model is preserved under `archive/task2_task3_synthetic/`.
+Q10 is ordinal self-reported accuracy (1–5), not objectively measured correctness. Q8 is perceived speed, not minutes. Groups are self-selected. No experimental baseline, warm-up, timed tasks or code tests were conducted in the survey. The earlier synthetic model belongs to the historical v1.0.0-task3 release and is not used in the current analysis.

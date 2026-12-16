@@ -66,7 +66,7 @@ For interactive analysis, install `requirements-task3.txt` and open [01_data_ana
 - `configs/config.yaml`: analysis settings.
 - `data/survey_aggregates.json`: real aggregate analysis input (review release permission before publication).
 - `results/`, `figures/`: generated artifacts.
-- `archive/task2_task3_synthetic/`: previous team Tasks 2–3 snapshot, not empirical results.
+- [Earlier synthetic demonstration (historical release)](https://github.com/aitkalidariga/AI-Programming-Research-Team/releases/tag/v1.0.0-task3): not part of the active analysis.
 - `.github/workflows/main.yml`, `Dockerfile`, `requirements.txt`: reproducibility setup.
 
 Repository: https://github.com/aitkalidariga/AI-Programming-Research-Team. MIT license applies to code; it does not grant permission to publish participant data.
