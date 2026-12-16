@@ -38,7 +38,7 @@ def validate(d):
 
 def analyze():
     config=yaml.safe_load((ROOT/'configs/config.yaml').read_text(encoding='utf-8')); d=json.loads((ROOT/config['input_file']).read_text(encoding='utf-8'))
-    validate(d); out=ROOT/config['output_dir']; figs=ROOT/config['figure_dir']; out.mkdir(exist_ok=True); figs.mkdir(exist_ok=True)
+    validate(d); out=ROOT/config['output_dir']; figs=ROOT/config['figure_dir']; out.mkdir(exist_ok=True); figs.mkdir(parents=True, exist_ok=True)
     rows=[]
     for population, data in [('All consenting',d['all_counts']),('AI users',d['ai_user_counts'])]:
         for key,c in data.items():

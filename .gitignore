@@ -39,8 +39,10 @@ dist/
 # Keep participant-level data local
 *.xlsx
 /private/
-/data/raw/
-/data/processed/
+/data/raw/*
+!/data/raw/test_run.jsonl
+/data/processed/*
+!/data/processed/metrics_summary.csv
 *.pem
 *.key
 .env.*

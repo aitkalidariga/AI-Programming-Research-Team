@@ -4,5 +4,5 @@ project:
   data_type: real survey aggregates
 input_file: data/survey_aggregates.json
 output_dir: results
-figure_dir: figures
+figure_dir: reports/figures
 alpha: 0.05

@@ -21,16 +21,57 @@ For RQ3, U = 83.5; effect is rank-biserial correlation (positive favors hints). 
 RQ1 shows a positive association with perceived task speed at adjusted alpha = 0.05. RQ2 and RQ3 do not provide statistically significant evidence of the proposed associations/difference; they do not prove absence of an effect. Hints are a popular learning preference but the data do not demonstrate that hints improve independent performance. The small solutions group and potential confounding limit inference. No objective task scores, time measurements or long-term retention were collected.
 
 ## Reproducibility
-Run `python src/benchmark.py` after installing pinned requirements. The aggregate input contains sufficient pairwise counts to reproduce the four tests and figures, subject to permission to release aggregate data. The original survey export remains private. See README and Data Dictionary. Generated CSV files and vector figures are the authoritative numerical output.
+Run `python run_all.py` after installing pinned requirements. The aggregate input contains sufficient pairwise counts to reproduce the four tests and figures, subject to permission to release aggregate data. The original survey export remains private. See README and Data Dictionary. Generated CSV files and vector figures are the authoritative numerical output.
 
 ## Scientific visualization and notebook
 
-![Perceived speed](figures/perceived_speed.png)
+![Perceived speed](reports/figures/perceived_speed.png)
 
-![Independent accuracy by AI approach](figures/hints_vs_solutions.png)
+![Independent accuracy by AI approach](reports/figures/hints_vs_solutions.png)
 
-Vector exports: [speed](figures/perceived_speed.pdf), [group comparison](figures/hints_vs_solutions.pdf).
+Vector exports: [speed](reports/figures/perceived_speed.pdf), [group comparison](reports/figures/hints_vs_solutions.pdf).
 
 [Notebook](notebooks/01_data_analysis.ipynb) · [Domain model](docs/domain_model.md) · [Protocol](tests/docs/analysis_protocol.md).
 
 The previous synthetic demonstration is available in the historical [v1.0.0-task3 release](https://github.com/aitkalidariga/AI-Programming-Research-Team/releases/tag/v1.0.0-task3); its results are not student observations.
+
+## Bootstrap Confidence Intervals
+
+| Research question | Effect | Individual 95% CI |
+|---|---:|---:|
+| RQ1 | 0.3406 | [0.0893, 0.5708] |
+| RQ2a | 0.1775 | [-0.1003, 0.4423] |
+| RQ2b | -0.0402 | [-0.3265, 0.2474] |
+| RQ3 | -0.1480 | [-0.6888, 0.4592] |
+
+Percentile bootstrap: 5,000 resamples, seed 42.
+These intervals are not adjusted for multiple comparisons.
+
+![Effect sizes and confidence intervals](reports/figures/effect_sizes_ci.png)
+
+## Technical Performance Benchmark
+
+| Component | Baseline | Proposed |
+|---|---|---|
+| Method | Expansion-based aggregation | Weighted aggregation |
+| Warm-up runs | 5 | 5 |
+| Evaluation runs | 40 | 40 |
+| Calls per run | 100 | 100 |
+| Correctness requirement | Exact match | Exact match |
+| Maximum acceptable error rate | 0% | 0% |
+
+Warm-up runs are excluded from statistical analysis.
+Latency is measured in microseconds per function call,
+averaged within each run.
+
+The processed results include mean, SD, median, quartiles,
+P95, P99, bootstrap confidence intervals and error rate.
+
+[Benchmark metrics](data/processed/metrics_summary.csv)
+
+![Latency with confidence intervals](reports/figures/benchmark_latency_ci.png)
+
+![Latency distribution](reports/figures/benchmark_distribution.png)
+
+The benchmark is a separate computational experiment,
+not a comparison of student learning outcomes.

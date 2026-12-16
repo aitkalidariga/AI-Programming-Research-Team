@@ -27,3 +27,39 @@ flowchart TD
 | Notebook and exports | Present reproducible results | CSV tables and vector/raster figures |
 
 Q10 is ordinal self-reported accuracy (1–5), not objectively measured correctness. Q8 is perceived speed, not minutes. Groups are self-selected. No experimental baseline, warm-up, timed tasks or code tests were conducted in the survey. The earlier synthetic model belongs to the historical v1.0.0-task3 release and is not used in the current analysis.
+
+
+
+## Extended Reproducibility Architecture
+
+~~~mermaid
+flowchart TD
+    A[Real survey aggregates] --> B[run_all.py]
+    B --> C[Survey statistical analysis]
+    B --> D[Technical performance benchmark]
+    C --> E[Hypothesis tests and Holm correction]
+    C --> F[Bootstrap confidence intervals]
+    D --> G[Baseline expansion]
+    D --> H[Proposed weighted aggregation]
+    G --> I[Raw timing logs]
+    H --> I
+    I --> J[Performance statistics and guardrails]
+    E --> K[Scientific figures and CSV files]
+    F --> K
+    J --> K
+    K --> L[Jupyter Notebook and research report]
+    M[GitHub Actions and Docker] --> B
+~~~
+
+| Component | Responsibility |
+|---|---|
+| run_all.py | Complete reproducible pipeline |
+| uncertainty.py | Bootstrap confidence intervals |
+| performance_benchmark.py | Real execution-time measurements |
+| performance_analysis.py | Median, SD, percentiles and error rate |
+| plot_performance.py | Benchmark scientific figures |
+| GitHub Actions | Automated reproducibility checks |
+| Docker | Consistent execution environment |
+
+The survey remains observational. The separate technical benchmark
+compares computational methods and does not measure student performance.

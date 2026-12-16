@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 def visualize(d, g, figs):
     plt.rcParams.update({'font.size':10,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
     def save(fig,name):
-        fig.tight_layout(); fig.savefig(figs/(name+'.pdf'),bbox_inches='tight'); fig.savefig(figs/(name+'.png'),dpi=180,bbox_inches='tight'); plt.close(fig)
+        fig.tight_layout(); fig.savefig(figs/(name+'.pdf'),bbox_inches='tight'); fig.savefig(figs/(name+'.png'),dpi=300,bbox_inches='tight'); plt.close(fig)
     def bars(key,pop,name,title):
         c=d[pop][key]; labels=d['labels'][key]; vals=[c.get(str(i),0) for i in range(1,len(labels)+1)]; n=sum(vals)
         fig,ax=plt.subplots(figsize=(5.5,2.9)); b=ax.barh(labels[::-1],vals[::-1],color='#286A8C'); ax.bar_label(b,padding=3,labels=[f'{v} ({100*v/n:.1f}%)' for v in vals[::-1]]); ax.set_xlim(0,max(vals)*1.32); ax.set_xlabel('Respondents'); ax.set_title(f'{title} (valid n={n})'); save(fig,name)

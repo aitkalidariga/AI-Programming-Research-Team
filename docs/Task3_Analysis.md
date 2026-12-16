@@ -21,4 +21,48 @@ For RQ3, U = 83.5; effect is rank-biserial correlation (positive favors hints). 
 RQ1 shows a positive association with perceived task speed at adjusted alpha = 0.05. RQ2 and RQ3 do not provide statistically significant evidence of the proposed associations/difference; they do not prove absence of an effect. Hints are a popular learning preference but the data do not demonstrate that hints improve independent performance. The small solutions group and potential confounding limit inference. No objective task scores, time measurements or long-term retention were collected.
 
 ## Reproducibility
-Run `python src/benchmark.py` after installing pinned requirements. The aggregate input contains sufficient pairwise counts to reproduce the four tests and figures, subject to permission to release aggregate data. The original survey export remains private. See README and Data Dictionary. Generated CSV files and vector figures are the authoritative numerical output.
+Run `python run_all.py` after installing pinned requirements. The aggregate input contains sufficient pairwise counts to reproduce the four tests and figures, subject to permission to release aggregate data. The original survey export remains private. See README and Data Dictionary. Generated CSV files and vector figures are the authoritative numerical output.
+
+
+
+## Bootstrap Confidence Intervals
+
+| Test | Individual 95% CI |
+|---|---|
+| RQ1 | [0.0893, 0.5708] |
+| RQ2a | [-0.1003, 0.4423] |
+| RQ2b | [-0.3265, 0.2474] |
+| RQ3 | [-0.6888, 0.4592] |
+
+5,000 percentile bootstrap resamples, seed 42.
+Intervals are not adjusted for multiple comparisons.
+
+## Technical Performance Benchmark
+
+Baseline: expansion-based aggregation.
+Proposed: weighted aggregation.
+
+Both methods process identical survey aggregate counts.
+The benchmark uses five warm-up and forty evaluation runs
+per method, with 100 function calls per run.
+
+The following table records one local benchmark run.
+
+| Metric | Baseline | Proposed |
+|---|---:|---:|
+| Mean (us) | 7.9363 | 3.1897 |
+| SD (us) | 2.9805 | 1.1408 |
+| Median (us) | 8.0165 | 3.3525 |
+| P25 (us) | 6.1938 | 2.3258 |
+| P75 (us) | 8.5470 | 3.7080 |
+| P95 (us) | 12.9044 | 4.9759 |
+| P99 (us) | 15.9673 | 5.2347 |
+| Error rate (%) | 0.0000 | 0.0000 |
+
+Median speedup: 2.391x.
+
+Execution times depend on hardware and runtime conditions.
+This computational experiment does not measure student learning.
+
+See ../data/processed/metrics_summary.csv for full metrics
+and bootstrap confidence intervals.
