@@ -14,6 +14,7 @@ jobs:
       - run: python -m pip install -r requirements-task3.txt
       - run: python src/benchmark.py
       - run: python -m unittest discover -s tests -v
+      - run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180 --output /tmp/task3_verified.ipynb notebooks/01_data_analysis.ipynb
       - run: |
           for name in ai_methods perceived_speed independent_accuracy hints_vs_solutions research_pipeline; do
             test -s "figures/$name.pdf" && test -s "figures/$name.png" || exit 1
